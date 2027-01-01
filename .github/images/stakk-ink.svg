@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1968" height="515" viewBox="0 0 1968 515" role="img" aria-label="STAKK logo">
+  <title>STAKK logo</title>
+  <path id="mark" d="M 173 1
+L 173 61 L 129 61
+C 57 61 2 111 2 183
+C 2 261 54 305 151 305
+L 222 305 L 222 270 L 319 334 L 222 392 L 222 351 L 2 351
+L 2 371
+C 2 425 50 458 129 458
+L 173 458 L 173 513 L 237 513 L 237 458 L 290 458
+C 370 458 423 411 423 343
+L 423 330
+C 423 254 368 214 271 214
+L 193 214 L 193 249 L 95 187 L 193 130 L 193 170 L 415 170 L 415 161
+C 415 95 369 61 292 61
+L 237 61 L 237 1 Z" fill="#0d0d1c" fill-rule="evenodd"/>
+  <path id="letter-t" d="M 460 120 H 826 V 202 H 690 V 444 H 585 V 202 H 460 Z" fill="#0d0d1c" fill-rule="evenodd"/>
+  <path id="letter-a" d="M 767 444 L 937 120 H 1081 L 1239 444 H 1126 L 1098 388 H 906 L 878 444 Z M 944 306 L 1000 198 H 1012 L 1064 306 Z" fill="#0d0d1c" fill-rule="evenodd"/>
+  <path id="letters-kk" d="M 1255 120 H 1361 V 259 L 1521 120 H 1677 V 249 L 1821 120 H 1961 L 1792 279 L 1966 444 H 1815 L 1693 334 L 1672 348 V 444 H 1509 L 1382 334 L 1361 349 V 444 H 1255 Z M 1593 181 L 1476 287 L 1593 383 Z" fill="#0d0d1c" fill-rule="evenodd"/>
+</svg>

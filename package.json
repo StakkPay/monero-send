@@ -1,0 +1,62 @@
+{
+  "name": "monero-send",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Finds, signs and checks Monero payments in the browser. Keys stay there.",
+  "keywords": ["monero", "xmr", "wallet", "browser", "webassembly"],
+  "author": "Stakk (https://stakk.cc)",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "packageManager": "pnpm@10.15.1",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "files": [
+    "dist",
+    "engine.wasm",
+    "CHANGELOG.md",
+    "DESIGN.md",
+    "SECURITY.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./nodes": "./src/node-tools.ts",
+    "./engine.wasm": "./engine.wasm"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./nodes": {
+        "types": "./dist/node-tools.d.ts",
+        "default": "./dist/node-tools.js"
+      },
+      "./engine.wasm": "./engine.wasm"
+    }
+  },
+  "scripts": {
+    "compile": "node scripts/compile.mjs",
+    "engine": "engine/build.sh",
+    "engine:check": "engine/build.sh --check",
+    "notices": "node scripts/notices.mjs",
+    "types": "tsc --project tsconfig.json && tsc --project tsconfig.test.json",
+    "test": "tsx --test test/*.test.ts",
+    "test:engine": "cargo test --locked --manifest-path engine/Cargo.toml",
+    "test:offline": "tsx --test test/offline.test.ts test/hostile.test.ts",
+    "test:package": "node scripts/try-package.mjs",
+    "prepack": "node scripts/compile.mjs --for-pack"
+  },
+  "dependencies": {
+    "@noble/curves": "2.4.0",
+    "@noble/hashes": "2.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "tsx": "4.23.13",
+    "typescript": "5.9.3"
+  }
+}

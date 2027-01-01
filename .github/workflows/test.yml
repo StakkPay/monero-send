@@ -1,0 +1,54 @@
+# Runs every test on Linux. It publishes nothing, uses no secrets, and can only read this repository.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  engine:
+    name: The engine is what the source builds
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - run: engine/build.sh --check
+      - run: cargo test --locked --manifest-path engine/Cargo.toml
+      - run: node scripts/notices.mjs --check
+
+  package:
+    name: Payments on a private network, and the package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - run: corepack enable && pnpm install
+      - run: pnpm types
+      - name: Get Monero's official programs
+        # The checksum is from getmonero.org/downloads/hashes.txt.
+        run: |
+          curl --fail --location --silent --show-error --output monero.tar.bz2 https://downloads.getmonero.org/cli/monero-linux-x64-v0.18.5.5.tar.bz2
+          echo "143522112e46ff2a878e96986302da732fa51a34411e4a3a75e75c3775f82978  monero.tar.bz2" | sha256sum --check
+          mkdir "$RUNNER_TEMP/monero" && tar -xjf monero.tar.bz2 -C "$RUNNER_TEMP/monero" --strip-components=1 && rm monero.tar.bz2
+          echo "MONEROD=$RUNNER_TEMP/monero/monerod" >> "$GITHUB_ENV"
+          echo "MONERO_WALLET_RPC=$RUNNER_TEMP/monero/monero-wallet-rpc" >> "$GITHUB_ENV"
+      # The first of them makes the chain all others start from.
+      - run: pnpm tsx test/prepare.ts
+      - run: pnpm test
+      - run: pnpm test:package

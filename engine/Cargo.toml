@@ -1,0 +1,35 @@
+[package]
+name = "monero-send-engine"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+description = "Finds and signs Monero in a WebAssembly module without imports, on top of the audited monero-wallet crates"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+# Every version is exact, and Cargo.lock (committed) pins the checksum of each package below them. Read DESIGN.md,
+# "Audited version or 0.2.0?", before changing one: the audit, and our reading of what changed since, belong to these versions.
+[dependencies]
+monero-wallet = { version = "=0.2.0", default-features = false, features = ["compile-time-generators"] }
+curve25519-dalek = { version = "=4.1.3", default-features = false, features = ["alloc", "zeroize"] }
+rand_chacha = { version = "=0.3.1", default-features = false }
+rand_core = { version = "=0.6.4", default-features = false }
+zeroize = { version = "=1.8.2", default-features = false, features = ["alloc", "serde"] }
+hkdf = { version = "=0.12.4", default-features = false }
+sha2 = { version = "=0.10.9", default-features = false }
+hex = { version = "=0.4.3", default-features = false, features = ["alloc"] }
+serde = { version = "=1.0.228", default-features = false, features = ["derive", "alloc"] }
+serde_json = { version = "=1.0.157", default-features = false, features = ["alloc"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+# A broken assumption stops the module at once. The caller throws the instance away and nothing is sent.
+panic = "abort"
+overflow-checks = true
+strip = true
+
+[workspace]
